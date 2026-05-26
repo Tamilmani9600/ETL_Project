@@ -1,14 +1,29 @@
-🚀 ETL Project — CSV Data Pipeline with Automated Testing
+# 🚀 ETL Project — CSV Data Pipeline with Automated Testing
 
-Welcome to the ETL Project — a simple yet powerful example of an Extract → Transform → Load workflow using Python and CSV files.
+> **Extract → Transform → Load → Test → Automate**
+> A beginner-friendly yet production-inspired ETL pipeline built with **Python**, **Pandas**, and **Pytest**.
 
-This project demonstrates:
+---
 
-📥 Extracting data from CSV files
-🔄 Transforming and cleaning datasets
-📤 Loading processed data into new CSV files
-✅ Automated testing with Pytest
-📂 Project Structure
+# 🌟 Project Overview
+
+This project demonstrates how a real-world ETL pipeline works using simple CSV datasets.
+
+## 🔥 Features
+
+* 📥 Extract data from CSV files
+* 🔄 Clean and transform datasets
+* 📤 Load processed data into new CSV files
+* ✅ Automated testing using Pytest
+* ⚡ Command-line execution support
+* 📊 Multiple dataset generators
+* 🧪 Easy-to-extend ETL architecture
+
+---
+
+# 📂 Project Structure
+
+```bash
 etl_project/
 │
 ├── create_source_csv.py   # Generate sample CSV datasets
@@ -16,149 +31,327 @@ etl_project/
 ├── test_etl_file.py       # Automated test suite
 ├── requirements.txt       # Python dependencies
 └── README.md              # Project documentation
-📊 Sample Datasets
+```
 
-Generated using create_source_csv.py
+---
 
-File	Description
-sales.csv	Product sales transactions
-inventory.csv	Inventory stock information
-employees.csv	Employee and salary records
-⚡ Quick Start
-1️⃣ Install Dependencies
-pip install -r requirements.txt
+# 📊 Sample Datasets
 
-Dependencies include:
+Generated using:
 
-pandas
-pytest
-🏗️ Generate Sample CSV Files
+```bash
+python create_source_csv.py
+```
 
-Use the generator script to create datasets for different topics.
+| Dataset         | Description                 |
+| --------------- | --------------------------- |
+| `sales.csv`     | Product sales transactions  |
+| `inventory.csv` | Inventory stock information |
+| `employees.csv` | Employee and salary records |
 
-Basic Syntax
-python create_source_csv.py --topics <topic1,topic2,...>
-📌 Examples
-Generate only sales data
-python create_source_csv.py --topics sales
-Generate multiple datasets
-python create_source_csv.py --topics sales,inventory,employees
-Save files to a custom directory
-python create_source_csv.py --topics inventory --output-dir ./data
-📚 Supported Topics
-Topic	Description
-sales	Product sales with quantities, prices, and dates
-inventory	Stock levels and reorder thresholds
-employees	Employee records with departments and salaries
-🔄 Run the ETL Pipeline
+---
 
-The ETL process performs:
+# ⚡ Quick Start
 
-Extract → Reads data from a source CSV
-Transform → Cleans and enriches data
-Load → Writes transformed data into a new CSV
-Basic Command
-python etl_file.py --source <source_file.csv> --target <target_file.csv>
-📌 Examples
-Process sales data
-python etl_file.py --source sales.csv --target sales_clean.csv
-Process inventory data
-python etl_file.py --source inventory.csv --target inventory_clean.csv
-⚙️ Default Values
+## 1️⃣ Clone the Repository
 
-If arguments are omitted:
-
-Argument	Default
---source	source.csv
---target	target.csv
-🧹 Transformation Rules
-
-For the sales.csv dataset:
-
-✅ Removes rows where:
-
-quantity <= 0
-
-✅ Adds a new calculated column:
-
-total_sales = quantity * price
-📈 Example Workflow
-Input (sales.csv)
-product	quantity	price
-Apple	5	10
-Banana	0	7
-Orange	3	12
-Output (sales_clean.csv)
-product	quantity	price	total_sales
-Apple	5	10	50
-Orange	3	12	36
-🧪 Run Automated Tests
-
-Verify the ETL pipeline using Pytest.
-
-Command
-python -m pytest test_etl_file.py -v
-✅ Test Coverage
-Test	Purpose
-test_extract	Ensures CSV data is read correctly
-test_transform	Validates filtering and transformations
-test_load	Confirms output is written correctly
-📦 Expected Results
-
-After running the ETL process on sales.csv:
-
-Metric	Result
-Input rows	5
-Output rows	4
-Removed rows	1 (quantity = 0)
-Added column	total_sales
-🛠️ Troubleshooting
-❌ ModuleNotFoundError
-
-Install dependencies again:
-
-pip install -r requirements.txt
-❌ Unsupported Topic
-
-The script will automatically display all supported topics.
-
-❌ File Not Found
-
-Make sure you're inside the project directory:
-
+```bash
+git clone <your-repository-url>
 cd etl_project
-💡 Project Notes
-Designed for learning and demonstration purposes
-Uses relative file paths
-Test fixtures create temporary files safely
-Easy to extend with new transformations and datasets
-🌟 Suggested Improvements
+```
 
-You can enhance this project by adding:
+---
 
-SQLite or PostgreSQL support
-Logging with Python logging
-Data validation rules
-Airflow orchestration
-Docker support
-CI/CD with GitHub Actions
-🧠 Learning Goals
+## 2️⃣ Install Dependencies
 
-By working on this project, you'll practice:
+```bash
+pip install -r requirements.txt
+```
 
-Python scripting
-CSV processing with Pandas
-Data cleaning techniques
-Unit testing with Pytest
-ETL pipeline design
-📬 Need Help?
+### 📦 Required Packages
 
-Check:
+* pandas
+* pytest
 
+---
+
+# 🏗️ Generate Sample CSV Files
+
+The generator script creates realistic datasets for ETL practice.
+
+## ✅ Basic Syntax
+
+```bash
+python create_source_csv.py --topics <topic1,topic2,...>
+```
+
+---
+
+## 📌 Examples
+
+### 🔹 Generate Sales Dataset
+
+```bash
+python create_source_csv.py --topics sales
+```
+
+### 🔹 Generate Multiple Datasets
+
+```bash
+python create_source_csv.py --topics sales,inventory,employees
+```
+
+### 🔹 Save Files to Custom Directory
+
+```bash
+python create_source_csv.py --topics inventory --output-dir ./data
+```
+
+---
+
+# 📚 Supported Topics
+
+| Topic       | Description                                      |
+| ----------- | ------------------------------------------------ |
+| `sales`     | Product sales with quantities, prices, and dates |
+| `inventory` | Stock levels and reorder thresholds              |
+| `employees` | Employee records with departments and salaries   |
+
+---
+
+# 🔄 Run the ETL Pipeline
+
+The ETL pipeline follows 3 simple stages:
+
+```text
+Extract → Transform → Load
+```
+
+| Stage        | Description               |
+| ------------ | ------------------------- |
+| 📥 Extract   | Reads source CSV data     |
+| 🔄 Transform | Cleans and enriches data  |
+| 📤 Load      | Writes transformed output |
+
+---
+
+## ✅ Basic Command
+
+```bash
+python etl_file.py --source <source_file.csv> --target <target_file.csv>
+```
+
+---
+
+## 📌 Examples
+
+### 🔹 Process Sales Data
+
+```bash
+python etl_file.py --source sales.csv --target sales_clean.csv
+```
+
+### 🔹 Process Inventory Data
+
+```bash
+python etl_file.py --source inventory.csv --target inventory_clean.csv
+```
+
+---
+
+# ⚙️ Default Values
+
+If no arguments are provided:
+
+| Argument   | Default      |
+| ---------- | ------------ |
+| `--source` | `source.csv` |
+| `--target` | `target.csv` |
+
+---
+
+# 🧹 Transformation Rules
+
+For the `sales.csv` dataset:
+
+## ✅ Removes Invalid Rows
+
+```python
+quantity <= 0
+```
+
+---
+
+## ✅ Adds Calculated Column
+
+```python
+total_sales = quantity * price
+```
+
+---
+
+# 📈 Example Workflow
+
+## 📥 Input — `sales.csv`
+
+| product | quantity | price |
+| ------- | -------- | ----- |
+| Apple   | 5        | 10    |
+| Banana  | 0        | 7     |
+| Orange  | 3        | 12    |
+
+---
+
+## 📤 Output — `sales_clean.csv`
+
+| product | quantity | price | total_sales |
+| ------- | -------- | ----- | ----------- |
+| Apple   | 5        | 10    | 50          |
+| Orange  | 3        | 12    | 36          |
+
+---
+
+# 🧪 Run Automated Tests
+
+Validate the ETL workflow using Pytest.
+
+## ✅ Command
+
+```bash
+python -m pytest test_etl_file.py -v
+```
+
+---
+
+# ✅ Test Coverage
+
+| Test             | Purpose                                 |
+| ---------------- | --------------------------------------- |
+| `test_extract`   | Ensures CSV data is read correctly      |
+| `test_transform` | Validates filtering and transformations |
+| `test_load`      | Confirms output is written correctly    |
+
+---
+
+# 📦 Expected Results
+
+After processing `sales.csv`:
+
+| Metric       | Result             |
+| ------------ | ------------------ |
+| Input rows   | 5                  |
+| Output rows  | 4                  |
+| Removed rows | 1 (`quantity = 0`) |
+| Added column | `total_sales`      |
+
+---
+
+# 🛠️ Troubleshooting
+
+## ❌ ModuleNotFoundError
+
+Reinstall dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## ❌ Unsupported Topic
+
+The script automatically displays all supported topics.
+
+---
+
+## ❌ File Not Found
+
+Ensure you're inside the project directory:
+
+```bash
+cd etl_project
+```
+
+---
+
+# 💡 Project Highlights
+
+✨ Beginner-friendly ETL workflow
+✨ Uses relative file paths
+✨ Safe temporary test fixtures
+✨ Modular transformation logic
+✨ Easy to extend with new datasets
+
+---
+
+# 🌟 Future Enhancements
+
+You can extend this project with:
+
+* 🗄️ SQLite / PostgreSQL integration
+* 📜 Logging with Python `logging`
+* 🧹 Advanced data validation
+* ⏰ Airflow orchestration
+* 🐳 Docker support
+* 🔁 CI/CD with GitHub Actions
+* ☁️ Cloud storage integration
+* 📊 Dashboard reporting
+
+---
+
+# 🧠 Learning Goals
+
+By building this project, you'll practice:
+
+* 🐍 Python scripting
+* 📊 CSV processing using Pandas
+* 🧹 Data cleaning techniques
+* 🧪 Unit testing with Pytest
+* ⚡ ETL pipeline design
+* 🏗️ Modular project structure
+
+---
+
+# 📸 Example End-to-End Flow
+
+```text
+CSV Source File
+       │
+       ▼
+📥 Extract Data
+       │
+       ▼
+🔄 Clean & Transform
+       │
+       ▼
+📤 Load Processed CSV
+       │
+       ▼
+✅ Validate with Pytest
+```
+
+---
+
+# 📬 Need Help?
+
+Check the test file below to understand the expected behavior:
+
+```bash
 test_etl_file.py
+```
 
-to understand expected behavior and transformation logic.
+It contains transformation validations and ETL workflow tests.
 
-🎉 Happy Data Engineering!
+---
 
+# 🎉 Happy Data Engineering!
+
+```text
 Build → Transform → Test → Repeat 🚀
+```
+
+---
+
+## ⭐ If You Like This Project
+
+Give it a ⭐ on GitHub and keep building awesome ETL pipelines!
