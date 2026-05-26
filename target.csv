@@ -1,0 +1,5 @@
+product,quantity,price,sale_date,total_sales
+Apple,10,0.5,2026-01-01,5.0
+Banana,5,0.3,2026-01-02,1.5
+Apple,2,0.5,2026-01-03,1.0
+Banana,3,0.3,2026-01-05,0.8999999999999999

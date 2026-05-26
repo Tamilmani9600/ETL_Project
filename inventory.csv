@@ -1,0 +1,5 @@
+product,stock_level,reorder_level,last_restocked
+Apple,100,20,2026-01-01
+Banana,50,10,2026-01-02
+Orange,75,15,2026-01-03
+Grape,200,50,2026-01-04
